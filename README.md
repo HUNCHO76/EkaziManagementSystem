@@ -1,59 +1,161 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# eKazi Job Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## System Description
 
-## About Laravel
+eKazi is a comprehensive job management platform built with Laravel 12 and React that enables companies to post job opportunities and manage applications, while job applicants can search for and apply to positions.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Key Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**For Company Users:**
+- Manage company profile and details
+- Post and manage job listings
+- View and track job applications
+- Edit or delete job postings
+- See application status for each job
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**For Admin Users:**
+- View all companies in the system
+- Manage all job postings
+- Track all job applications
+- System-wide analytics and control
 
-## Learning Laravel
+**For Job Applicants:**
+- Search and browse active job postings
+- Apply to jobs with CV and cover letter
+- Track application status
+- View company information
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Technology Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend:** Laravel 12, PHP
+- **Frontend:** React 18 with TypeScript, Tailwind CSS
+- **Database:** SQLite
+- **Authentication:** Laravel Breeze (Session-based)
+- **API:** RESTful API with role-based authorization
+- **Frontend Framework:** Inertia.js for seamless SPA experience
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Login Credentials
 
-### Premium Partners
+### Test Accounts
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+#### Company User
+```
+Email:    company@example.com
+Password: password
+Role:     Company Manager
+```
 
-## Contributing
+#### Admin User
+```
+Email:    admin@example.com
+Password: password
+Role:     Administrator
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+#### Job Applicant
+```
+Email:    applicant@example.com
+Password: password
+Role:     Job Seeker
+```
 
-## Code of Conduct
+#### Additional Test Company User
+```
+Email:    test@example.com
+Password: password
+Role:     Company Manager
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Setup Instructions
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. **Install Dependencies**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## License
+2. **Environment Setup**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+3. **Database Setup**
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   ```
+
+4. **Run Development Server**
+   ```bash
+   php artisan serve
+   npm run dev
+   ```
+
+5. **Build for Production**
+   ```bash
+   npm run build
+   ```
+
+---
+
+## Project Structure
+
+- `/app/Models` - Eloquent models (User, Company, JobPosting, JobApplication)
+- `/app/Http/Controllers` - API and web controllers
+- `/resources/js/Pages` - React components for each page
+- `/routes` - API and web route definitions
+- `/database/migrations` - Database schema
+- `/database/seeders` - Sample data for testing
+
+---
+
+## API Endpoints
+
+### Authentication
+- `POST /login` - User login
+- `POST /logout` - User logout
+
+### Companies (API v1)
+- `GET /api/v1/companies` - List companies
+- `GET /api/v1/companies/{id}` - Get company details
+- `POST /api/v1/companies` - Create company
+- `PUT /api/v1/companies/{id}` - Update company
+- `DELETE /api/v1/companies/{id}` - Delete company
+- `GET /api/v1/companies/{id}/jobs` - Get company jobs
+
+### Jobs (API v1)
+- `GET /api/v1/jobs` - List active jobs
+- `GET /api/v1/jobs/{id}` - Get job details
+- `POST /api/v1/jobs` - Create job posting
+- `PUT /api/v1/jobs/{id}` - Update job
+- `DELETE /api/v1/jobs/{id}` - Delete job
+
+### Applications (API v1)
+- `GET /api/v1/jobs/{id}/applications` - Get job applications
+- `POST /api/v1/applications` - Submit application
+- `PUT /api/v1/applications/{id}` - Update application status
+
+---
+
+## Features
+
+✅ Role-based access control (Admin, Company, Applicant)
+✅ Complete CRUD operations for companies and jobs
+✅ Job application management
+✅ CSRF token protection
+✅ Responsive design with Tailwind CSS
+✅ Real-time data loading with Inertia.js
+✅ Pagination support for large datasets
+✅ Form validation and error handling
+✅ Seeded sample data for testing
+
+---
+
+## Support
+
+For issues or questions, please check the Laravel and React documentation or contact the development team.
